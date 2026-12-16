@@ -3,23 +3,48 @@ package fr.leboncoin.androidrecruitmenttestapp
 import fr.leboncoin.data.network.api.AlbumApiService
 import fr.leboncoin.data.network.model.AlbumDto
 import fr.leboncoin.data.repository.AlbumRepository
-import org.junit.Assert.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Test
-import java.util.logging.Logger
+import java.io.IOException
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class AlbumsViewModelTest {
 
-    @Test
-    fun loadsAlbums_emitsNonEmptyList() {
-        val fakeService = object : AlbumApiService {
-            override suspend fun getAlbums(): List<AlbumDto> = listOf(
-                AlbumDto(id = 1, albumId = 1, title = "t", url = "u", thumbnailUrl = "tu")
-            )
-        }
-        val repository = AlbumRepository(fakeService)
-        val vm = AlbumsViewModel(Logger.getGlobal(), repository)
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+    }
 
-        assertTrue("Expected albums to be loaded", vm.albums.value.isNotEmpty())
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
+    @Test
+    fun `emits Success when albums load`() {
+        val album = AlbumDto(id = 1, albumId = 1, title = "t", url = "u", thumbnailUrl = "tu")
+        val viewModel = AlbumsViewModel(AlbumRepository(FakeApi { listOf(album) }))
+
+        assertEquals(AlbumsUiState.Success(listOf(album)), viewModel.uiState.value)
+    }
+
+    @Test
+    fun `emits Error when loading fails`() {
+        val viewModel = AlbumsViewModel(AlbumRepository(FakeApi { throw IOException() }))
+
+        assertEquals(AlbumsUiState.Error, viewModel.uiState.value)
+    }
+
+    private class FakeApi(
+        private val result: suspend () -> List<AlbumDto>,
+    ) : AlbumApiService {
+        override suspend fun getAlbums() = result()
     }
 }
-
