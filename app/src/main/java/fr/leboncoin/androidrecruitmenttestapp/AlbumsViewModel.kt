@@ -2,27 +2,42 @@ package fr.leboncoin.androidrecruitmenttestapp
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import fr.leboncoin.data.network.model.AlbumDto
 import fr.leboncoin.data.repository.AlbumRepository
-import kotlinx.coroutines.DelicateCoroutinesApi
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-@OptIn(DelicateCoroutinesApi::class)
+sealed interface AlbumsUiState {
+    data object Loading : AlbumsUiState
+    data class Success(val albums: List<AlbumDto>) : AlbumsUiState
+    data object Error : AlbumsUiState
+}
+
 class AlbumsViewModel(
     private val repository: AlbumRepository,
 ) : ViewModel() {
 
-    private val _albums = MutableSharedFlow<List<AlbumDto>>()
-    val albums: SharedFlow<List<AlbumDto>> = _albums
+    private val _uiState = MutableStateFlow<AlbumsUiState>(AlbumsUiState.Loading)
+    val uiState: StateFlow<AlbumsUiState> = _uiState.asStateFlow()
+
+    init {
+        loadAlbums()
+    }
 
     fun loadAlbums() {
-        GlobalScope.launch {
-            try {
-                _albums.emit(repository.getAllAlbums())
-            } catch (_: Exception) { /* TODO: Handle errors */ }
+        _uiState.value = AlbumsUiState.Loading
+        viewModelScope.launch {
+            _uiState.value = try {
+                AlbumsUiState.Success(repository.getAllAlbums())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                AlbumsUiState.Error
+            }
         }
     }
 
