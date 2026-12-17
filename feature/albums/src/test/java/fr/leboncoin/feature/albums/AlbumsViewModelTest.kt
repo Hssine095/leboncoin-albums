@@ -16,6 +16,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import java.io.IOException
+import kotlinx.coroutines.flow.map
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AlbumsViewModelTest {
@@ -64,5 +65,6 @@ class AlbumsViewModelTest {
         override suspend fun refresh() {
             albums.value = remote()
         }
+        override fun album(id: Int) = albums.map { list -> list.find { it.id == id } }
     }
 }

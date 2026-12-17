@@ -6,4 +6,6 @@ import kotlinx.coroutines.flow.Flow
 interface AlbumRepository {
     val albums: Flow<List<Album>>
     suspend fun refresh()
+
+    fun album(id: Int): Flow<Album?>
 }

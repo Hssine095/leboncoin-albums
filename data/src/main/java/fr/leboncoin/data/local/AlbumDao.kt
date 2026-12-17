@@ -13,6 +13,9 @@ interface AlbumDao {
     @Query("SELECT * FROM albums ORDER BY id")
     fun observeAll(): Flow<List<AlbumEntity>>
 
+    @Query("SELECT * FROM albums WHERE id = :id")
+    fun observeById(id: Int): Flow<AlbumEntity?>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(albums: List<AlbumEntity>)
 

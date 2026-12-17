@@ -19,4 +19,7 @@ class DefaultAlbumRepository @Inject constructor(
         val remote = albumApiService.getAlbums()
         albumDao.replaceAll(remote.map { it.toEntity() })
     }
+
+    override fun album(id: Int): Flow<Album?> =
+        albumDao.observeById(id).map { it?.toAlbum() }
 }
