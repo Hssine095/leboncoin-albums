@@ -1,5 +1,4 @@
-package fr.leboncoin.androidrecruitmenttestapp.ui
-
+package fr.leboncoin.feature.albums
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,9 +17,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.adevinta.spark.components.buttons.ButtonFilled
 import com.adevinta.spark.components.progress.Spinner
 import com.adevinta.spark.components.scaffold.Scaffold
-import fr.leboncoin.androidrecruitmenttestapp.AlbumsUiState
-import fr.leboncoin.androidrecruitmenttestapp.AlbumsViewModel
-import fr.leboncoin.androidrecruitmenttestapp.R
 import fr.leboncoin.data.network.model.AlbumDto
 
 @Composable

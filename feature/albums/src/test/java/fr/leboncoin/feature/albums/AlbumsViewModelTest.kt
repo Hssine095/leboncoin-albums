@@ -1,4 +1,4 @@
-package fr.leboncoin.androidrecruitmenttestapp
+package fr.leboncoin.feature.albums
 
 import fr.leboncoin.data.network.api.AlbumApiService
 import fr.leboncoin.data.network.model.AlbumDto

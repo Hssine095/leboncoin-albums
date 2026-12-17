@@ -1,5 +1,3 @@
 <resources>
     <string name="app_name">Android RecruitmentTest App</string>
-    <string name="albums_error">Couldn\'t load albums. Check your connection.</string>
-    <string name="retry">Retry</string>
 </resources>

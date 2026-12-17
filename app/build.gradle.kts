@@ -43,6 +43,8 @@ android {
 
 dependencies {
     implementation(project(":data"))
+    implementation(project(":feature:albums"))
+    implementation(project(":feature:details"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -53,9 +55,9 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(platform(libs.spark.bom))
     implementation(libs.spark)
-    implementation(libs.coil.compose)
-    implementation(libs.coil.network.okhttp)
-    testImplementation(libs.kotlinx.coroutines.test)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -64,6 +66,4 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
     debugImplementation(libs.leakcanary.android)
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
 }

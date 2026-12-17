@@ -8,8 +8,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import com.adevinta.spark.SparkTheme
 import dagger.hilt.android.AndroidEntryPoint
-import fr.leboncoin.androidrecruitmenttestapp.ui.AlbumsScreen
 import fr.leboncoin.androidrecruitmenttestapp.utils.AnalyticsHelper
+import fr.leboncoin.feature.albums.AlbumsScreen
+import fr.leboncoin.feature.albums.AlbumsViewModel
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -30,7 +31,7 @@ class MainActivity : ComponentActivity() {
                     onItemSelected = {
                         analyticsHelper.trackSelection(it.id.toString())
                         startActivity(Intent(this, DetailsActivity::class.java))
-                    }
+                    },
                 )
             }
         }
