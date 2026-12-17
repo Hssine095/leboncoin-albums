@@ -33,6 +33,7 @@ import fr.leboncoin.data.model.Album
 fun AlbumItem(
     album: Album,
     onItemSelected : (Album) -> Unit,
+    onFavoriteClick: (Album) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Card(
@@ -75,6 +76,7 @@ fun AlbumItem(
                 Spacer(Modifier.weight(1f))
 
                 Row(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -83,6 +85,11 @@ fun AlbumItem(
                     )
                     ChipTinted(
                         text = "Track #${album.id}"
+                    )
+                    Spacer(Modifier.weight(1f))
+                    FavoriteButton(
+                        isFavorite = album.isFavorite,
+                        onClick = { onFavoriteClick(album) },
                     )
                 }
             }

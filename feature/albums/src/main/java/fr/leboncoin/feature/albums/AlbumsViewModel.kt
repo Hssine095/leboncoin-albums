@@ -16,7 +16,11 @@ import javax.inject.Inject
 
 sealed interface AlbumsUiState {
     data object Loading : AlbumsUiState
-    data class Success(val albums: List<Album>, val isOffline: Boolean = false) : AlbumsUiState
+    data class Success(
+        val albums: List<Album>,
+        val isOffline: Boolean = false,
+        val showFavoritesOnly: Boolean = false,
+    ) : AlbumsUiState
     data object Error : AlbumsUiState
 }
 
@@ -32,16 +36,15 @@ class AlbumsViewModel @Inject constructor(
     val uiState: StateFlow<AlbumsUiState> =
         combine(repository.albums, refreshState) { albums, refresh ->
             when {
-                albums.isNotEmpty() -> AlbumsUiState.Success(albums, isOffline = refresh == RefreshState.Failed)
+                albums.isNotEmpty() -> AlbumsUiState.Success(
+                    albums = albums,
+                    isOffline = refresh == RefreshState.Failed,
+                )
                 refresh == RefreshState.Refreshing -> AlbumsUiState.Loading
                 refresh == RefreshState.Failed -> AlbumsUiState.Error
                 else -> AlbumsUiState.Success(emptyList())
             }
-        }.stateIn(
-            viewModelScope,
-            SharingStarted.WhileSubscribed(5_000),
-            AlbumsUiState.Loading
-        )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AlbumsUiState.Loading)
 
     init {
         refresh()
@@ -58,6 +61,12 @@ class AlbumsViewModel @Inject constructor(
             } catch (e: Exception) {
                 RefreshState.Failed
             }
+        }
+    }
+
+    fun toggleFavorite(album: Album) {
+        viewModelScope.launch {
+            repository.setFavorite(album.id, !album.isFavorite)
         }
     }
 }

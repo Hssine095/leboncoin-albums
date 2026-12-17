@@ -9,16 +9,24 @@ import fr.leboncoin.data.repository.AlbumRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class DetailsViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
-    repository: AlbumRepository,
+    private val repository: AlbumRepository,
 ) : ViewModel() {
 
     private val albumId: Int = checkNotNull(savedStateHandle["albumId"])
 
     val album: StateFlow<Album?> = repository.album(albumId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun toggleFavorite() {
+        val current = album.value ?: return
+        viewModelScope.launch {
+            repository.setFavorite(current.id, !current.isFavorite)
+        }
+    }
 }

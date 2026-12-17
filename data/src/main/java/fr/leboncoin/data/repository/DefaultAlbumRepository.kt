@@ -1,6 +1,7 @@
 package fr.leboncoin.data.repository
 
 import fr.leboncoin.data.local.AlbumDao
+import fr.leboncoin.data.local.FavoriteEntity
 import fr.leboncoin.data.model.Album
 import fr.leboncoin.data.network.api.AlbumApiService
 import kotlinx.coroutines.flow.Flow
@@ -22,4 +23,12 @@ class DefaultAlbumRepository @Inject constructor(
 
     override fun album(id: Int): Flow<Album?> =
         albumDao.observeById(id).map { it?.toAlbum() }
+
+    override suspend fun setFavorite(id: Int, isFavorite: Boolean) {
+        if (isFavorite) {
+            albumDao.addFavorite(FavoriteEntity(id))
+        } else {
+            albumDao.removeFavorite(id)
+        }
+    }
 }

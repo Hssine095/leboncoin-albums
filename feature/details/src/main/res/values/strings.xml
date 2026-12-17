@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="details_favorite_add">Add to favorites</string>
+    <string name="details_favorite_remove">Remove from favorites</string>
+</resources>

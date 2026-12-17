@@ -66,5 +66,8 @@ class AlbumsViewModelTest {
             albums.value = remote()
         }
         override fun album(id: Int) = albums.map { list -> list.find { it.id == id } }
+        override suspend fun setFavorite(id: Int, isFavorite: Boolean) {
+            albums.value = albums.value.map { if (it.id == id) it.copy(isFavorite = isFavorite) else it }
+        }
     }
 }

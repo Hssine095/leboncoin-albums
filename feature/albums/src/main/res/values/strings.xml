@@ -3,4 +3,6 @@
     <string name="albums_error">Couldn\'t load albums. Check your connection.</string>
     <string name="retry">Retry</string>
     <string name="albums_offline">Couldn\'t refresh. Showing saved albums.</string>
+    <string name="albums_favorite_add">Add to favorites</string>
+    <string name="albums_favorite_remove">Remove from favorites</string>
 </resources>
