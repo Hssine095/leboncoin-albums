@@ -8,4 +8,6 @@ interface AlbumRepository {
     suspend fun refresh()
 
     fun album(id: Int): Flow<Album?>
+
+    suspend fun setFavorite(id: Int, isFavorite: Boolean)
 }
