@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.adevinta.spark.SparkTheme
 import com.adevinta.spark.components.buttons.ButtonFilled
@@ -22,9 +23,9 @@ import fr.leboncoin.data.model.Album
 
 @Composable
 fun AlbumsScreen(
-    viewModel: AlbumsViewModel,
     onItemSelected: (Album) -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: AlbumsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
