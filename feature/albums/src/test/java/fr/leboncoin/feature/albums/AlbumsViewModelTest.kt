@@ -57,6 +57,16 @@ class AlbumsViewModelTest {
         assertEquals(AlbumsUiState.Success(listOf(album), isOffline = true), viewModel.uiState.value)
     }
 
+    @Test
+    fun `toggling a favorite updates the list`() = runTest {
+        val viewModel = AlbumsViewModel(FakeRepository { listOf(album) })
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
+
+        viewModel.toggleFavorite(album)
+
+        assertEquals(AlbumsUiState.Success(listOf(album.copy(isFavorite = true))), viewModel.uiState.value)
+    }
+
     private class FakeRepository(
         saved: List<Album> = emptyList(),
         private val remote: suspend () -> List<Album>,

@@ -6,6 +6,7 @@ import fr.leboncoin.data.repository.AlbumRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -44,7 +45,8 @@ class DetailsViewModelTest {
 
     @Test
     fun `toggles the favorite`() = runTest {
-        val viewModel = DetailsViewModel(SavedStateHandle(mapOf("albumId" to 1)), FakeRepository(listOf(album)))
+        val viewModel =
+            DetailsViewModel(SavedStateHandle(mapOf("albumId" to 1)), FakeRepository(listOf(album)))
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.album.collect() }
 
         viewModel.toggleFavorite()
