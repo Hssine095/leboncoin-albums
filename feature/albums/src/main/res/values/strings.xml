@@ -2,4 +2,5 @@
 <resources>
     <string name="albums_error">Couldn\'t load albums. Check your connection.</string>
     <string name="retry">Retry</string>
+    <string name="albums_offline">Couldn\'t refresh. Showing saved albums.</string>
 </resources>

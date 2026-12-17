@@ -14,15 +14,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.adevinta.spark.SparkTheme
 import com.adevinta.spark.components.buttons.ButtonFilled
 import com.adevinta.spark.components.progress.Spinner
 import com.adevinta.spark.components.scaffold.Scaffold
-import fr.leboncoin.data.network.model.AlbumDto
+import fr.leboncoin.data.model.Album
 
 @Composable
 fun AlbumsScreen(
     viewModel: AlbumsViewModel,
-    onItemSelected: (AlbumDto) -> Unit,
+    onItemSelected: (Album) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -43,7 +44,7 @@ fun AlbumsScreen(
             ) {
                 Text(stringResource(R.string.albums_error))
                 ButtonFilled(
-                    onClick = viewModel::loadAlbums,
+                    onClick = viewModel::refresh,
                     text = stringResource(R.string.retry),
                 )
             }
@@ -52,6 +53,15 @@ fun AlbumsScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 contentPadding = padding,
             ) {
+                if (state.isOffline) {
+                    item {
+                        Text(
+                            text = stringResource(R.string.albums_offline),
+                            style = SparkTheme.typography.caption,
+                            modifier = Modifier.padding(horizontal = 16.dp),
+                        )
+                    }
+                }
                 items(
                     items = state.albums,
                     key = { album -> album.id },
