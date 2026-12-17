@@ -14,6 +14,11 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.create
 import javax.inject.Singleton
+import android.content.Context
+import androidx.room.Room
+import dagger.hilt.android.qualifiers.ApplicationContext
+import fr.leboncoin.data.local.AlbumDao
+import fr.leboncoin.data.local.AlbumDatabase
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -50,4 +55,12 @@ object DataModule {
     @Provides
     @Singleton
     fun provideAlbumApiService(retrofit: Retrofit): AlbumApiService = retrofit.create()
+
+    @Provides
+    @Singleton
+    fun provideAlbumDatabase(@ApplicationContext context: Context): AlbumDatabase =
+        Room.databaseBuilder(context, AlbumDatabase::class.java, "albums.db").build()
+
+    @Provides
+    fun provideAlbumDao(database: AlbumDatabase): AlbumDao = database.albumDao()
 }
