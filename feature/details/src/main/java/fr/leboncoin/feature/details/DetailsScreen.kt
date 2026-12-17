@@ -51,6 +51,7 @@ fun DetailsScreen(
         } else {
             DetailsContent(
                 album = current,
+                onFavoriteClick = viewModel::toggleFavorite,
                 modifier = Modifier.padding(padding),
             )
         }
@@ -59,7 +60,10 @@ fun DetailsScreen(
 
 @OptIn(ExperimentalSparkApi::class)
 @Composable
-private fun DetailsContent(album: Album, modifier: Modifier = Modifier) {
+private fun DetailsContent(
+    album: Album,
+    onFavoriteClick: () -> Unit,
+    modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -86,10 +90,17 @@ private fun DetailsContent(album: Album, modifier: Modifier = Modifier) {
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = album.title,
-                style = SparkTheme.typography.headline2,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = album.title,
+                    style = SparkTheme.typography.headline2,
+                    modifier = Modifier.weight(1f),
+                )
+                FavoriteButton(
+                    isFavorite = album.isFavorite,
+                    onClick = onFavoriteClick,
+                )
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ChipTinted(text = "Album #${album.albumId}")
                 ChipTinted(text = "Track #${album.id}")
